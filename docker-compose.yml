@@ -21,3 +21,16 @@ services:
       - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
     ports:
       - "19092:19092"
+
+  command-service:
+    build: ./command-service
+    container_name: cafe-command-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-write:5432/cafe_command_db
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
+      AI_API_KEY: ${AI_API_KEY:-dummy-key-for-startup}
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres-write
+      - redpanda
