@@ -1,0 +1,10 @@
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\consumer\BatchEventConsumer.java
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\controller\BatchController.java
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\event\BatchRegisteredEvent.java
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\freshness\FreshnessCalculator.java
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\freshness\FreshnessStatus.java
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\projection\BatchProjection.java
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\QueryServiceApplication.java
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\repository\BatchProjection.java
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\repository\BatchRedisRepository.java
+E:\proiect-pcbe\query-service\src\main\java\com\beandrop\query\service\BatchProjectionService.java
