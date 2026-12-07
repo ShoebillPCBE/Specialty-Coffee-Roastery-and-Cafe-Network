@@ -5,6 +5,9 @@ spring:
   application:
     name: command-service
 
+  config:
+    import: optional:file:../.env[.properties]
+
   datasource:
     url: jdbc:postgresql://localhost:5432/cafe_command_db
     username: cafe_admin
@@ -12,12 +15,17 @@ spring:
     driver-class-name: org.postgresql.Driver
 
   jpa:
+    defer-datasource-initialization: true
     hibernate:
       ddl-auto: update
     show-sql: true
     properties:
       hibernate:
         format_sql: true
+
+  sql:
+    init:
+      mode: always
 
   kafka:
     bootstrap-servers: localhost:19092
@@ -26,9 +34,11 @@ spring:
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
   ai:
+    retry:
+      max-attempts: 2
     openai:
       api-key: ${AI_API_KEY:dummy-key-for-startup}
-      base-url: https://api.groq.com/openai
+      base-url: https://generativelanguage.googleapis.com/v1beta/openai
       chat:
         options:
-          model: llama-3.3-70b-versatile
+          model: gemini-3.8-flash
