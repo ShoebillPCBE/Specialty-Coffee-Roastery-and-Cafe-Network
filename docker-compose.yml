@@ -61,9 +61,10 @@ services:
       MCP_SERVER_URL: http://mcp-server:8090
       SERVER_A_URL: ${SERVER_A_URL:-http://command-service:8081}
       # Secret: set it in a local .env file (never commit it). Empty -> rule-based fallback planner.
-      AI_API_KEY: ${AI_API_KEY:-not-set}
+      AI_API_KEY: not-set
       AI_BASE_URL: ${AI_BASE_URL:-https://api.groq.com/openai}
       AI_MODEL: ${AI_MODEL:-llama-3.3-70b-versatile}
+      SPRING_AI_RETRY_MAX_ATTEMPTS: 1
       TZ: Europe/Bucharest
     ports:
       - "8091:8091"
