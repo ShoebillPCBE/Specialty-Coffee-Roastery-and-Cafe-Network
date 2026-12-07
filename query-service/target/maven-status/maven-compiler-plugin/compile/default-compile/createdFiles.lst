@@ -1,0 +1,10 @@
+com\beandrop\query\repository\BatchProjection.class
+com\beandrop\query\projection\BatchProjection.class
+com\beandrop\query\QueryServiceApplication.class
+com\beandrop\query\consumer\BatchEventConsumer.class
+com\beandrop\query\event\BatchRegisteredEvent.class
+com\beandrop\query\service\BatchProjectionService.class
+com\beandrop\query\freshness\FreshnessCalculator.class
+com\beandrop\query\repository\BatchRedisRepository.class
+com\beandrop\query\controller\BatchController.class
+com\beandrop\query\freshness\FreshnessStatus.class
