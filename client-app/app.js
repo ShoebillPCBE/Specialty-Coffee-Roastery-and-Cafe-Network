@@ -460,16 +460,24 @@
 
   function proposalCard(p) {
     const isPromo = (p.type || "").includes("PROMO");
+    const menuItemIds = Array.isArray(p.menuItemIds)
+      ? p.menuItemIds
+      : (p.targetIds ? String(p.targetIds).split(",").map((s) => s.trim()).filter(Boolean) : []);
+    const discountPct = p.discountPct ?? p.numericValue;
+    const fromCafeId = p.fromCafeId || p.cafeId;
+    const batchId = p.batchId || p.targetIds;
+    const quantityGrams = p.quantityGrams ?? p.numericValue;
+
     const details = isPromo
       ? [
           ["Cafe", cafeName(p.cafeId)],
-          ["Items", (p.menuItemIds || []).map(menuName).join(", ")],
-          ["Discount", `${p.discountPct}% for ${p.durationHours} h`],
+          ["Items", menuItemIds.map(menuName).join(", ")],
+          ["Discount", `${discountPct}% for ${p.durationHours} h`],
         ]
       : [
-          ["From", cafeName(p.fromCafeId)],
+          ["From", cafeName(fromCafeId)],
           ["To", cafeName(p.toCafeId)],
-          ["Batch", `${p.batchId} – ${p.quantityGrams} g`],
+          ["Batch", `${batchId} – ${quantityGrams} g`],
         ];
     const pending = (p.status || "PENDING") === "PENDING";
     return el("article", { class: `proposal ${isPromo ? "promo" : "transfer"}` },
