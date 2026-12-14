@@ -16,22 +16,22 @@ ON CONFLICT (item_id) DO NOTHING;
 -- 2. INGREDIENT BATCHES (Fresh + At-Risk for Member 3's Agent)
 -- =====================================================================
 INSERT INTO ingredient_batches (batch_id, cafe_id, name, category, remaining_quantity, roast_or_open_date, expiry_date) VALUES
--- CAFE-UNIRII (contains AT-RISK coffee >21d and milk expiring tomorrow)
-('BATCH-ESP-01', 'CAFE-UNIRII', 'Colombia Wild Caturron Espresso', 'ESPRESSO_BEAN', 1800.0, CURRENT_DATE - INTERVAL '24 days', CURRENT_DATE + INTERVAL '60 days'),
-('BATCH-FLT-01', 'CAFE-UNIRII', 'Ethiopia Yirgacheffe Washed', 'FILTER_BEAN', 950.0, CURRENT_DATE - INTERVAL '6 days', CURRENT_DATE + INTERVAL '75 days'),
-('BATCH-MLK-01', 'CAFE-UNIRII', 'Local Farm Whole Milk 3.5%', 'DAIRY_MILK', 4500.0, CURRENT_DATE - INTERVAL '2 days', CURRENT_DATE + INTERVAL '1 day'),
-('BATCH-OAT-01', 'CAFE-UNIRII', 'Barista Oat Milk', 'OAT_MILK', 6000.0, CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '5 days'),
+-- CAFE-01 (contains AT-RISK coffee >21d and milk expiring tomorrow)
+('BATCH-ESP-01', 'CAFE-01', 'Colombia Wild Caturron Espresso', 'ESPRESSO_BEAN', 1800.0, CURRENT_DATE - INTERVAL '24 days', CURRENT_DATE + INTERVAL '60 days'),
+('BATCH-FLT-01', 'CAFE-01', 'Ethiopia Yirgacheffe Washed', 'FILTER_BEAN', 950.0, CURRENT_DATE - INTERVAL '6 days', CURRENT_DATE + INTERVAL '75 days'),
+('BATCH-MLK-01', 'CAFE-01', 'Local Farm Whole Milk 3.5%', 'DAIRY_MILK', 4500.0, CURRENT_DATE - INTERVAL '2 days', CURRENT_DATE + INTERVAL '1 day'),
+('BATCH-OAT-01', 'CAFE-01', 'Barista Oat Milk', 'OAT_MILK', 6000.0, CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '5 days'),
 
--- CAFE-IULIUS (contains AT-RISK matcha >25d, fresh espresso)
-('BATCH-ESP-02', 'CAFE-IULIUS', 'Brazil Fazenda Espresso', 'ESPRESSO_BEAN', 2500.0, CURRENT_DATE - INTERVAL '5 days', CURRENT_DATE + INTERVAL '80 days'),
-('BATCH-MAT-01', 'CAFE-IULIUS', 'Uji Ceremonial Matcha Tin', 'MATCHA_TIN', 140.0, CURRENT_DATE - INTERVAL '27 days', CURRENT_DATE + INTERVAL '30 days'),
-('BATCH-SOY-01', 'CAFE-IULIUS', 'Barista Soy Milk', 'SOY_MILK', 5000.0, CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '6 days'),
+-- CAFE-03 (contains AT-RISK matcha >25d, fresh espresso)
+('BATCH-ESP-02', 'CAFE-03', 'Brazil Fazenda Espresso', 'ESPRESSO_BEAN', 2500.0, CURRENT_DATE - INTERVAL '5 days', CURRENT_DATE + INTERVAL '80 days'),
+('BATCH-MAT-01', 'CAFE-03', 'Uji Ceremonial Matcha Tin', 'MATCHA_TIN', 140.0, CURRENT_DATE - INTERVAL '27 days', CURRENT_DATE + INTERVAL '30 days'),
+('BATCH-SOY-01', 'CAFE-03', 'Barista Soy Milk', 'SOY_MILK', 5000.0, CURRENT_DATE - INTERVAL '1 day', CURRENT_DATE + INTERVAL '6 days'),
 
--- CAFE-COMPLEX (contains AT-RISK filter >21d, fresh decaf & cocoa)
-('BATCH-FLT-02', 'CAFE-COMPLEX', 'Kenya AA Nyeri Filter', 'FILTER_BEAN', 1200.0, CURRENT_DATE - INTERVAL '23 days', CURRENT_DATE + INTERVAL '60 days'),
-('BATCH-DEC-01', 'CAFE-COMPLEX', 'Colombia Sugarcane Decaf', 'DECAF_BEAN', 800.0, CURRENT_DATE - INTERVAL '8 days', CURRENT_DATE + INTERVAL '70 days'),
-('BATCH-TEA-01', 'CAFE-COMPLEX', 'Kyoto Roasted Hojicha', 'LOOSE_TEA', 400.0, CURRENT_DATE - INTERVAL '10 days', CURRENT_DATE + INTERVAL '120 days'),
-('BATCH-COC-01', 'CAFE-COMPLEX', 'Ecuador 70% Dark Cocoa', 'COCOA_BATCH', 1100.0, CURRENT_DATE - INTERVAL '12 days', CURRENT_DATE + INTERVAL '180 days')
+-- CAFE-02 (contains AT-RISK filter >21d, fresh decaf & cocoa)
+('BATCH-FLT-02', 'CAFE-02', 'Kenya AA Nyeri Filter', 'FILTER_BEAN', 1200.0, CURRENT_DATE - INTERVAL '23 days', CURRENT_DATE + INTERVAL '60 days'),
+('BATCH-DEC-01', 'CAFE-02', 'Colombia Sugarcane Decaf', 'DECAF_BEAN', 800.0, CURRENT_DATE - INTERVAL '8 days', CURRENT_DATE + INTERVAL '70 days'),
+('BATCH-TEA-01', 'CAFE-02', 'Kyoto Roasted Hojicha', 'LOOSE_TEA', 400.0, CURRENT_DATE - INTERVAL '10 days', CURRENT_DATE + INTERVAL '120 days'),
+('BATCH-COC-01', 'CAFE-02', 'Ecuador 70% Dark Cocoa', 'COCOA_BATCH', 1100.0, CURRENT_DATE - INTERVAL '12 days', CURRENT_DATE + INTERVAL '180 days')
 ON CONFLICT (batch_id) DO NOTHING;
 
 -- =====================================================================

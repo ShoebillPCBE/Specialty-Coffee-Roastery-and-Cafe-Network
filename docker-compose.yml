@@ -35,6 +35,26 @@ services:
       - postgres-write
       - redpanda
 
+  redis:
+    image: redis:7-alpine
+    container_name: cafe-redis
+    ports:
+      - "6379:6379"
+
+  query-service:
+    build: ./query-service
+    container_name: cafe-query-service
+    environment:
+      SERVER_PORT: 8082
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: redpanda:9092
+    ports:
+      - "8082:8082"
+    depends_on:
+      - redis
+      - redpanda
+
   # ------------------------------------------------------------------ Member 3: AI layer + client
   # SERVER_A_URL / SERVER_B_URL point to Member 1's command-service and Member 2's query-service.
   # When those run in this compose file as "command-service" / "query-service" the defaults work;
