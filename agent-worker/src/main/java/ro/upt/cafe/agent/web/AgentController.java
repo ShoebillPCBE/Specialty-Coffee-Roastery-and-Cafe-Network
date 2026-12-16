@@ -1,5 +1,11 @@
 package ro.upt.cafe.agent.web;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
@@ -13,6 +19,10 @@ import ro.upt.cafe.agent.model.AgentRun;
 import ro.upt.cafe.agent.service.AgentRunService;
 import ro.upt.cafe.agent.service.McpToolGateway;
 
+@Tag(
+        name = "Autonomous Agent",
+        description = "Trigger and inspect waste-reduction agent cycles powered by remote MCP tools"
+)
 @RestController
 @RequestMapping("/api/v1/agent")
 @CrossOrigin
@@ -26,7 +36,18 @@ public class AgentController {
         this.gateway = gateway;
     }
 
-    /** Runs the morning cycle immediately (live demo / lab grading). */
+    @Operation(
+            summary = "Trigger an on-demand agent cycle",
+            description = "Executes the waste-reduction agent immediately, querying remote MCP tools and submitting pending proposals."
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Agent cycle completed and recorded",
+                    content = @Content(mediaType = "application/json", schema = @Schema(implementation = AgentRun.class))
+            ),
+            @ApiResponse(responseCode = "409", description = "Another agent run is already in progress")
+    })
     @PostMapping("/trigger-now")
     public ResponseEntity<Object> triggerNow() {
         return agent.runCycle(AgentRun.Trigger.MANUAL)
@@ -35,18 +56,35 @@ public class AgentController {
                         .body(Map.of("message", "An agent run is already in progress, try again in a moment")));
     }
 
+    @Operation(
+            summary = "List agent run history",
+            description = "Returns recorded scheduled and manual agent cycles, including planner mode and MCP tool invocations."
+    )
+    @ApiResponse(responseCode = "200", description = "Agent run history retrieved")
     @GetMapping("/runs")
     public List<AgentRun> runs() {
         return agent.history();
     }
 
+    @Operation(
+            summary = "Get latest agent run",
+            description = "Returns the most recent agent run record, or 204 if no runs have executed yet."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Latest agent run returned"),
+            @ApiResponse(responseCode = "204", description = "No agent runs recorded yet", content = @Content)
+    })
     @GetMapping("/runs/latest")
     public ResponseEntity<AgentRun> latest() {
         List<AgentRun> runs = agent.history();
         return runs.isEmpty() ? ResponseEntity.noContent().build() : ResponseEntity.ok(runs.get(0));
     }
 
-    /** Tools discovered on the remote MCP server + whether the LLM is configured. */
+    @Operation(
+            summary = "Get agent and MCP status",
+            description = "Reports whether an LLM API key is configured, the cron schedule, and the tools discovered on the remote MCP server."
+    )
+    @ApiResponse(responseCode = "200", description = "Agent status retrieved")
     @GetMapping("/status")
     public Map<String, Object> status() {
         Object tools;
