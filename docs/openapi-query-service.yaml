@@ -1,0 +1,109 @@
+openapi: 3.1.0
+info:
+  title: BeanDrop Query Service API
+  description: CQRS read-side projections of coffee & ingredient batch freshness served
+    from Redis.
+  version: 1.0.0
+servers:
+- url: http://localhost:8082
+  description: Generated server url
+tags:
+- name: Batch Projections
+  description: CQRS read-side freshness and stock projections served from Redis
+paths:
+  /api/v1/batches:
+    get:
+      tags:
+      - Batch Projections
+      summary: List batch projections
+      description: "Returns coffee and ingredient batch projections from Redis, optionally\
+        \ filtered by cafeId."
+      operationId: listBatches
+      parameters:
+      - name: cafeId
+        in: query
+        description: Optional cafe ID filter
+        required: false
+        schema:
+          type: string
+        example: cafe-central
+      responses:
+        "200":
+          description: Batch projections retrieved
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BatchProjection"
+  /api/v1/batches/{batchId}:
+    get:
+      tags:
+      - Batch Projections
+      summary: Get batch projection by ID
+      description: Fetches a single projected batch and its computed freshness status
+        from Redis.
+      operationId: getBatch
+      parameters:
+      - name: batchId
+        in: path
+        description: Unique batch identifier
+        required: true
+        schema:
+          type: string
+        example: BATCH-001
+      responses:
+        "200":
+          description: Batch projection found
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/BatchProjection"
+        "404":
+          description: Batch projection not found
+components:
+  schemas:
+    BatchProjection:
+      type: object
+      properties:
+        eventId:
+          type: string
+        eventType:
+          type: string
+        timestamp:
+          type: string
+        batchId:
+          type: string
+        roasteryId:
+          type: string
+        ingredientCategory:
+          type: string
+        ingredientName:
+          type: string
+        origin:
+          type: string
+        process:
+          type: string
+        roastDate:
+          type: string
+        quantity:
+          type: number
+          format: double
+        unit:
+          type: string
+        cafeId:
+          type: string
+        openedAt:
+          type: string
+        expiryDate:
+          type: string
+        freshnessStatus:
+          type: string
+          enum:
+          - DEGASSING
+          - FRESH
+          - AGING
+          - EXPIRING_SOON
+          - EXPIRED
+          - UNKNOWN
+          - INVALID_DATE

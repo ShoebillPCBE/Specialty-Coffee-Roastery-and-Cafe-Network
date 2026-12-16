@@ -1,0 +1,157 @@
+openapi: 3.1.0
+info:
+  title: BeanDrop Agent Worker API
+  description: Triggers and inspects autonomous waste-reduction agent runs powered
+    by MCP tools.
+  version: 1.0.0
+servers:
+- url: http://localhost:8091
+  description: Generated server url
+tags:
+- name: Autonomous Agent
+  description: Trigger and inspect waste-reduction agent cycles powered by remote
+    MCP tools
+paths:
+  /api/v1/agent/trigger-now:
+    post:
+      tags:
+      - Autonomous Agent
+      summary: Trigger an on-demand agent cycle
+      description: "Executes the waste-reduction agent immediately, querying remote\
+        \ MCP tools and submitting pending proposals."
+      operationId: triggerNow
+      responses:
+        "200":
+          description: Agent cycle completed and recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentRun"
+                additionalProperties:
+                  default: ""
+                default: ""
+        "409":
+          description: Another agent run is already in progress
+          content:
+            '*/*':
+              schema:
+                type: object
+  /api/v1/agent/status:
+    get:
+      tags:
+      - Autonomous Agent
+      summary: Get agent and MCP status
+      description: "Reports whether an LLM API key is configured, the cron schedule,\
+        \ and the tools discovered on the remote MCP server."
+      operationId: status
+      responses:
+        "200":
+          description: Agent status retrieved
+          content:
+            '*/*':
+              schema:
+                type: object
+                additionalProperties: {}
+  /api/v1/agent/runs:
+    get:
+      tags:
+      - Autonomous Agent
+      summary: List agent run history
+      description: "Returns recorded scheduled and manual agent cycles, including\
+        \ planner mode and MCP tool invocations."
+      operationId: runs
+      responses:
+        "200":
+          description: Agent run history retrieved
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AgentRun"
+  /api/v1/agent/runs/latest:
+    get:
+      tags:
+      - Autonomous Agent
+      summary: Get latest agent run
+      description: "Returns the most recent agent run record, or 204 if no runs have\
+        \ executed yet."
+      operationId: latest
+      responses:
+        "200":
+          description: Latest agent run returned
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AgentRun"
+        "204":
+          description: No agent runs recorded yet
+          content:
+            '*/*':
+              schema:
+                type: string
+                additionalProperties:
+                  default: ""
+                default: ""
+components:
+  schemas:
+    AgentRun:
+      type: object
+      properties:
+        runId:
+          type: string
+        trigger:
+          type: string
+          enum:
+          - SCHEDULED
+          - MANUAL
+        mode:
+          type: string
+          enum:
+          - LLM
+          - RULE_BASED
+        status:
+          type: string
+          enum:
+          - SUCCESS
+          - PARTIAL
+          - FAILED
+        startedAt:
+          type: string
+          format: date-time
+        finishedAt:
+          type: string
+          format: date-time
+        cafesAnalysed:
+          type: array
+          items:
+            type: string
+        summary:
+          type: string
+        proposalsCreated:
+          type: integer
+          format: int32
+        toolCalls:
+          type: array
+          items:
+            $ref: "#/components/schemas/ToolInvocation"
+        warnings:
+          type: array
+          items:
+            type: string
+    ToolInvocation:
+      type: object
+      properties:
+        at:
+          type: string
+          format: date-time
+        tool:
+          type: string
+        arguments:
+          type: string
+        result:
+          type: string
+        write:
+          type: boolean
+        ok:
+          type: boolean

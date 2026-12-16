@@ -1,0 +1,341 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+- url: http://localhost:8081
+  description: Generated server url
+paths:
+  /api/v1/proposals/inter-cafe-transfer:
+    post:
+      tags:
+      - proposal-controller
+      operationId: proposeTransfer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransferRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProposalResponse"
+  /api/v1/proposals/flash-promo:
+    post:
+      tags:
+      - proposal-controller
+      operationId: proposeFlashPromo
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FlashPromoRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProposalResponse"
+  /api/v1/orders:
+    post:
+      tags:
+      - order-controller
+      operationId: placeOrder
+      parameters:
+      - name: cafeId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: menuItemId
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: quantity
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int32
+          default: 1
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+  /api/v1/batches:
+    get:
+      tags:
+      - batch-controller
+      operationId: getAllBatches
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/IngredientBatch"
+    post:
+      tags:
+      - batch-controller
+      operationId: registerBatch
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IngredientBatch"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/IngredientBatch"
+  /api/v1/ai/sommelier:
+    post:
+      tags:
+      - sommelier-controller
+      operationId: recommendDrink
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SommelierRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/SommelierResponse"
+  /api/v1/proposals/{id}/reject:
+    patch:
+      tags:
+      - proposal-controller
+      operationId: rejectProposal
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AgentProposal"
+  /api/v1/proposals/{id}/approve:
+    patch:
+      tags:
+      - proposal-controller
+      operationId: approveProposal
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/AgentProposal"
+  /api/v1/proposals:
+    get:
+      tags:
+      - proposal-controller
+      operationId: listProposals
+      parameters:
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AgentProposal"
+  /api/v1/menu:
+    get:
+      tags:
+      - menu-controller
+      operationId: getAllMenuItems
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MenuItem"
+components:
+  schemas:
+    TransferRequest:
+      type: object
+      properties:
+        fromCafeId:
+          type: string
+        toCafeId:
+          type: string
+        batchId:
+          type: string
+        quantityGrams:
+          type: number
+          format: double
+        reason:
+          type: string
+        proposedBy:
+          type: string
+    ProposalResponse:
+      type: object
+      properties:
+        proposalId:
+          type: string
+        status:
+          type: string
+        type:
+          type: string
+    FlashPromoRequest:
+      type: object
+      properties:
+        cafeId:
+          type: string
+        menuItemIds:
+          type: array
+          items:
+            type: string
+        discountPct:
+          type: integer
+          format: int32
+        durationHours:
+          type: integer
+          format: int32
+        reason:
+          type: string
+        proposedBy:
+          type: string
+    OrderResponse:
+      type: object
+      properties:
+        orderId:
+          type: string
+        cafeId:
+          type: string
+        menuItemId:
+          type: string
+        quantity:
+          type: integer
+          format: int32
+        status:
+          type: string
+    IngredientBatch:
+      type: object
+      properties:
+        batchId:
+          type: string
+        cafeId:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+          enum:
+          - ESPRESSO_BEAN
+          - FILTER_BEAN
+          - DECAF_BEAN
+          - MATCHA_TIN
+          - LOOSE_TEA
+          - COCOA_BATCH
+          - DAIRY_MILK
+          - OAT_MILK
+          - SOY_MILK
+        remainingQuantity:
+          type: number
+          format: double
+        roastOrOpenDate:
+          type: string
+          format: date
+        expiryDate:
+          type: string
+          format: date
+    SommelierRequest:
+      type: object
+      properties:
+        cafeId:
+          type: string
+        customerPreferences:
+          type: string
+    SommelierResponse:
+      type: object
+      properties:
+        cafeId:
+          type: string
+        recommendation:
+          type: string
+        mode:
+          type: string
+    AgentProposal:
+      type: object
+      properties:
+        proposalId:
+          type: string
+        type:
+          type: string
+        status:
+          type: string
+        cafeId:
+          type: string
+        toCafeId:
+          type: string
+        targetIds:
+          type: string
+        numericValue:
+          type: number
+          format: double
+        durationHours:
+          type: integer
+          format: int32
+        reason:
+          type: string
+        proposedBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    MenuItem:
+      type: object
+      properties:
+        itemId:
+          type: string
+        name:
+          type: string
+        beverageGroup:
+          type: string
+        basePriceRon:
+          type: number
+        activeDiscountPct:
+          type: integer
+          format: int32
